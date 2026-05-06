@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مَحمَل | Mahmal - التحميل المباشر</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+
+        .brand-name {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .brand-sub {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        .btn-download {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .info-text {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="brand-name">مَحمَل</div>
+    <div class="brand-sub">Mahmal.xyz</div>
+    
+    <p>أدخل رابط الفيديو من (تيك توك، إنستقرام، يوتيوب)</p>
+    
+    <input type="text" id="targetUrl" class="input-box" placeholder="ضع الرابط هنا..." />
+    
+    <button onclick="goDirect()" class="btn-download">توجه للتحميل الآن</button>
+    
+    <div class="info-text">
+        بمجرد الضغط، سيتم تجهيز الفيديو الخاص بك لتضغط "تحميل" في الصفحة التالية مباشرة.
+    </div>
+</div>
+
+<script>
+    function goDirect() {
+        const url = document.getElementById('targetUrl').value.trim();
+        if (!url) {
+            alert("صديقي، يرجى وضع رابط أولاً!");
+            return;
+        }
+
+        // توجيه ذكي لمعالجة الرابط عبر محرك تحميل مباشر
+        const gateway = "https://9xbuddy.xyz/process?url=";
+        
+        // التوجيه الفوري
+        window.location.href = gateway + encodeURIComponent(url);
+    }
+</script>
+
+</body>
+</html>
